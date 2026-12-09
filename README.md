@@ -1,5 +1,7 @@
 # PixelEQ
 
+[![Android CI](https://github.com/vslvrsh/pixel-eq/actions/workflows/android-ci.yml/badge.svg)](https://github.com/vslvrsh/pixel-eq/actions/workflows/android-ci.yml)
+
 A clean-room Android audio equalizer and DSP app built for **Google Pixel** running **Android 17 / 18** (no root required), featuring **Material 3 Expressive** UI, Android 17 frosted-glass overlays (Haze), per-device profiles, and high-precision `DynamicsProcessing` DSP.
 
 ## Features
@@ -20,12 +22,19 @@ A clean-room Android audio equalizer and DSP app built for **Google Pixel** runn
   - Jetpack Compose Material 3 `1.5.0` (`MaterialExpressiveTheme`, `MotionScheme.expressive()`, Dynamic Color) + Haze backdrop blur strictly on floating chrome.
   - In-app language selector (**System / Russian / English**) and searchable installed-app exclusion picker.
 
-## Building
+## Download / CI Artifacts
 
-Requires **JDK 21** and **Android SDK 37** (`minSdk = 35`, `compileSdk = 37`, `targetSdk = 37`).
+Every push to `main` runs the JVM unit test suite and builds a debug APK via GitHub Actions:
+- Open the latest green run in [Actions → Android CI](https://github.com/vslvrsh/pixel-eq/actions/workflows/android-ci.yml) and download the `pixeleq-debug-apk` artifact.
+
+## Building Locally
+
+Requires **JDK 21**, **Gradle 9.5.0**, and **Android SDK 37** (`minSdk = 35`, `compileSdk = 37`, `targetSdk = 37`).
 
 ```bash
-./gradlew :app:testDebugUnitTest :app:assembleDebug
+gradle :app:testDebugUnitTest :app:assembleDebug
 ```
+
+*(If you prefer `./gradlew`, generate the wrapper jar once with `gradle wrapper --gradle-version 9.5.0`.)*
 
 Debug APK output: `app/build/outputs/apk/debug/app-debug.apk`.
